@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랜덤 번호 뽑기</title>
+<style>
+body{font-family:-apple-system;margin:0;padding:20px}
+input{width:45%;padding:12px;font-size:16px;margin:5px}
+button{width:100%;padding:14px;font-size:18px;background:black;color:white;border:0;border-radius:12px}
+.result{font-size:60px;text-align:center;margin-top:20px;font-weight:bold}
+.error{color:red;margin-top:10px}
+</style>
+</head>
+<body>
+
+<h2>랜덤 번호 뽑기</h2>
+
+<input id="min" type="number" value="1">
+<input id="max" type="number" value="10">
+
+<button onclick="draw()">뽑기</button>
+
+<div class="result" id="result">-</div>
+<div class="error" id="error"></div>
+
+<script>
+function draw(){
+  const min=parseInt(document.getElementById("min").value);
+  const max=parseInt(document.getElementById("max").value);
+  const error=document.getElementById("error");
+  error.textContent="";
+  if(isNaN(min)||isNaN(max)){error.textContent="정수를 입력해줘";return;}
+  if(min>max){error.textContent="최소값은 최대값보다 클 수 없어";return;}
+  const n=Math.floor(Math.random()*(max-min+1))+min;
+  document.getElementById("result").textContent=n;
+}
+</script>
+
+</body>
+</html>
